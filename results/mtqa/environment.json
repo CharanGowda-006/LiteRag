@@ -1,0 +1,22 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "test": {
+    "read": 1581,
+    "malformed": 0,
+    "duplicates": 190,
+    "kept": 1391
+  },
+  "elapsed_seconds": 18.985352199990302,
+  "train_limit": 1500,
+  "dev_limit": 300,
+  "epochs": 2,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "selected_cost": 0.01
+}

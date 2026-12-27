@@ -1,0 +1,19 @@
+{
+  "train": {
+    "read": 23410,
+    "malformed": 0,
+    "duplicates": 1517,
+    "kept": 21893
+  },
+  "dev": {
+    "read": 1681,
+    "malformed": 0,
+    "duplicates": 199,
+    "kept": 1482
+  },
+  "entities": 40124,
+  "triples": 133582,
+  "rejected_kb": 0,
+  "duplicate_kb": 1159,
+  "fingerprint": "48500cf756ebc71654f1ae88b10155665172a99ecad0c1a945c6bbe5ede29262"
+}

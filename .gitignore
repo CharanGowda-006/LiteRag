@@ -9,3 +9,7 @@ kg_interface/synth_data/
 policy.npz
 
 __pycache__/
+
+.cache/
+!results/mtqa/**/policy.npz
+.venv/

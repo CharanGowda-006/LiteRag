@@ -1,0 +1,32 @@
+{
+  "objective": "dev answer entity recall@5 - cost * mean expansions",
+  "candidates": [
+    {
+      "cost": 0.01,
+      "questions": 300,
+      "eligible": 300,
+      "answer_entity_hit_at_5": 0.89,
+      "answer_entity_recall_at_5": 0.6382475667607247,
+      "graph_path_success": 1.0,
+      "mean_expansions": 0.0,
+      "mean_visited_entities": 1.0,
+      "mean_candidate_triples": 10.563333333333333,
+      "mean_retrieved_triples": 4.73,
+      "mean_latency_ms": 0.07598400581628084
+    },
+    {
+      "cost": 0.05,
+      "questions": 300,
+      "eligible": 300,
+      "answer_entity_hit_at_5": 0.89,
+      "answer_entity_recall_at_5": 0.6382475667607247,
+      "graph_path_success": 1.0,
+      "mean_expansions": 0.0,
+      "mean_visited_entities": 1.0,
+      "mean_candidate_triples": 10.563333333333333,
+      "mean_retrieved_triples": 4.73,
+      "mean_latency_ms": 0.07060798816382885
+    }
+  ],
+  "selected_cost": 0.01
+}

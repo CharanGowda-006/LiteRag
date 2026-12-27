@@ -1,3 +1,45 @@
+# LiteRag with MTL-QA
+
+The CPU-only MTL-QA workflow lives in `mtqa/`. It adds KB-based retrieval and a lightweight REINFORCE stopping policy while preserving the original HotpotQA implementation in `kg_interface/`.
+
+See the [experimental report](results/mtqa/REPORT.md), [measured results](results/mtqa/results.csv), and [comparison plot](results/mtqa/comparison.svg).
+
+## Reproduce on CPU
+
+Use Python 3.12 from the repository root. On Windows PowerShell
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-mtqa.txt
+.\.venv\Scripts\python.exe -m mtqa.download
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+.\.venv\Scripts\python.exe -m mtqa.run --train-limit 1500 --dev-limit 300 --epochs 2 --seeds 0,1,2
+.\.venv\Scripts\python.exe -m mtqa.audit
+.\.venv\Scripts\python.exe -m mtqa.ablation
+```
+
+On macOS or Linux use `python3.12` and `.venv/bin/python` in place of the Windows launcher and executable. The downloader verifies the published Zenodo MD5 checksums. Data and embedding caches are generated locally and ignored by Git. The first run builds a roughly 170 MB float32 embedding cache; subsequent runs reuse it after checking the KB fingerprint. No GPU or model download is required.
+
+The runner writes checkpoints after each epoch. Use the same arguments with `--resume` to resume completed epochs. Resume requires the same dataset and environment. Use a different `--out` directory to preserve an existing run. The audit and ablation commands target the default output directory. The ablation uses the default sample sizes and seed.
+
+## Components
+
+- `mtqa/data.py` reads the official CSV splits and builds an adjacency index from the KB.
+- `mtqa/model.py` implements hashed TF-IDF embeddings, dense retrieval, bounded graph traversal and a Bernoulli REINFORCE policy.
+- `mtqa/run.py` trains on train, selects the step cost on dev and evaluates the frozen policies on test.
+- `mtqa/audit.py` audits split overlap and direct KB adjacency after evaluation.
+- `mtqa/ablation.py` compares a bias-only policy with the full policy on dev.
+- `tests/` contains offline unit tests.
+
+MTL-QA provides answers and bracketed topic spans. It does not supply gold evidence triples or paths. The reported answer-entity measures describe retrieved KB endpoints, and do not measure generated answer accuracy.
+
+Dataset attribution Adithya M S et al., [MTL-QA](https://doi.org/10.5281/zenodo.7456300), CC BY 4.0.
+
+---
+
+## Original HotpotQA workflow
+
+
 # LiteRag: HotpotQA graph retrieval and RL
 
 This folder contains a small, runnable graph-retrieval system for HotpotQA. It

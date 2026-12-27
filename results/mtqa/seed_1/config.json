@@ -1,0 +1,10 @@
+{
+  "seed": 1,
+  "cost": 0.01,
+  "epochs": 2,
+  "limit": 1500,
+  "max_steps": 4,
+  "k": 5,
+  "fanout": 64,
+  "lr": 0.02
+}
