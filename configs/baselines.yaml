@@ -1,0 +1,11 @@
+max_expansions: 4
+seed: 42
+random_expand_probability: 0.5
+heuristic:
+  min_frontier_score: 0.35
+  sufficient_confidence: 0.75
+  semantic_weight: 0.5
+  confidence_top_m: 3
+  frontier_grid: [0.25, 0.35, 0.45]
+  confidence_grid: [0.65, 0.75, 0.85]
+  expansion_cost: 0.02

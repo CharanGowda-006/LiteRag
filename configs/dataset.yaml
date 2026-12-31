@@ -1,0 +1,8 @@
+seed: 42
+raw_dir: data/raw
+processed_dir: data/processed
+samples_dir: data/processed/samples
+sizes:
+  train: 1200
+  dev: 300
+  test: 500

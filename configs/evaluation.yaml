@@ -1,0 +1,17 @@
+context_token_budget: 1024
+relationship_budget_fraction: 0.15
+provider: extractive
+generation_cache: results/generation-cache
+local_hf:
+  model: google/flan-t5-small
+  revision: null
+  task: text2text-generation
+  max_new_tokens: 64
+gemini:
+  model: gemini-2.5-flash
+  input_cost_per_million: null
+  output_cost_per_million: null
+  max_output_tokens: 64
+bootstrap_samples: 2000
+bootstrap_seed: 42
+confidence_level: 0.95

@@ -1,0 +1,15 @@
+PyYAML>=6.0,<7
+gdown>=5.2,<6
+pytest>=8,<9
+numpy>=1.26,<3
+pandas>=2.2,<3
+scikit-learn>=1.5,<2
+networkx>=3.2,<4
+spacy>=3.8,<3.9
+sentence-transformers>=3.4,<4
+rank-bm25>=0.2.2,<0.3
+faiss-cpu>=1.9,<1.10
+matplotlib>=3.8,<4
+gymnasium>=0.29,<2
+torch>=2.8,<3
+stable-baselines3>=2.6,<3

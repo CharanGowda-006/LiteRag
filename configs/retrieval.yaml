@@ -1,0 +1,19 @@
+model: sentence-transformers/all-MiniLM-L6-v2
+model_revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+device: cpu
+batch_size: 64
+embedding_dir: embeddings
+top_k: 3
+weights:
+  semantic: 0.55
+  lexical: 0.30
+  community: 0.15
+bm25:
+  k1: 1.5
+  b: 0.75
+# Candidate values for validation-only tuning.
+weight_grid:
+  - [0.55, 0.30, 0.15]
+  - [0.70, 0.25, 0.05]
+  - [0.45, 0.40, 0.15]
+  - [0.60, 0.40, 0.00]

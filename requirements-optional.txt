@@ -1,0 +1,2 @@
+# Only needed for the Gemini provider.
+google-genai>=1,<3

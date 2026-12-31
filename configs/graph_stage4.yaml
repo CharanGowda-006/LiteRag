@@ -1,0 +1,18 @@
+graph_dir: graphs
+spacy_model: en_core_web_sm
+batch_size: 64
+seed: 42
+resolution: 1.0
+entity_labels: [PERSON, NORP, FAC, ORG, GPE, LOC, PRODUCT, EVENT, WORK_OF_ART, LAW, LANGUAGE]
+semantic_edges: true
+semantic_edge_threshold: 0.65
+semantic_neighbors: 2
+shared_entity_min: 2
+hub_degree: 100
+max_depth: 3
+threshold_low: 0.30
+threshold_high: 0.75
+threshold_grid:
+  - [0.20, 0.60]
+  - [0.30, 0.75]
+  - [0.40, 0.85]

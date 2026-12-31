@@ -1,0 +1,59 @@
+seed: 42
+training_seeds: [42, 123, 2026]
+max_expansions: 4
+episode_cache_size: 2048
+context_token_scale: 2048
+confidence_top_m: 3
+confidence_semantic_weight: 0.5
+query_embedding_dimensions: 0
+ppo:
+  learning_rate: 0.0003
+  rollout_steps: 256
+  batch_size: 64
+  epochs: 5
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.20
+  entropy_coefficient: 0.01
+  value_coefficient: 0.5
+  max_grad_norm: 0.5
+  policy_layers: [64, 64]
+  value_layers: [64, 64]
+  total_timesteps: 20000
+  checkpoint_frequency: 2048
+  torch_threads: 4
+reward:
+  variant: full
+  beta: 1.0
+  shaping_weight: 1.0
+  cost_coefficient: 0.02
+  terminal_quality_weight: 1.0
+  terminal_sufficiency_bonus: 0.1
+  operation_weight: 0.25
+  new_paragraph_weight: 0.25
+  irrelevant_weight: 0.50
+  token_weight: 0.25
+  traversal_weight: 0.25
+  token_scale: 256
+  traversal_scale: 1000
+validation:
+  frequency: 4096
+  max_questions: null
+  sample_seed: 42
+  expansion_cost: 0.02
+# Reorder or select registered features to change the observation vector.
+state_features:
+  - mean_anchor_similarity
+  - max_anchor_similarity
+  - anchor_similarity_variance
+  - max_frontier_similarity
+  - mean_frontier_similarity
+  - frontier_size
+  - local_graph_density
+  - community_overlap
+  - query_entity_overlap
+  - context_size
+  - expansion_depth
+  - expansion_count
+  - retrieval_confidence
+  - remaining_budget
